@@ -876,6 +876,7 @@ impl Document {
         let heading = Node::Heading(Heading {
             depth: HeadingDepth::saturating(i64::from(parent.depth) + 1),
             values: vec![Node::Text(Text {
+                escaped: false,
                 value: name.to_string(),
                 position: None,
             })],
@@ -981,6 +982,7 @@ impl Document {
         }
         if let Node::Heading(h) = &mut self.markdown.nodes[idx] {
             h.values = vec![Node::Text(Text {
+                escaped: false,
                 value: new_name.to_string(),
                 position: None,
             })];
@@ -1052,6 +1054,7 @@ impl Document {
         }
         if let Some(Node::Heading(h)) = moved.first_mut() {
             h.values = vec![Node::Text(Text {
+                escaped: false,
                 value: new_name.to_string(),
                 position: None,
             })];
